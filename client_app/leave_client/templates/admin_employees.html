@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Employees{% endblock %}
+{% block page_id %}admin-employees{% endblock %}
+{% block nav_admin_emp %}active{% endblock %}
+{% block content %}
+<section class="hero d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div><h1>Employees &amp; history</h1><p>Create accounts, switch access on or off and review each person's requests.</p></div>
+  <button type="button" class="btn btn-light btn-lg" id="add-employee-btn"><svg class="icon"><use href="#i-user-plus"/></svg> Add employee</button>
+</section>
+<div class="row g-4">
+  <div class="col-xl-6">
+    <div class="card">
+      <div class="card-head"><span>Team members</span><span class="cache-badge" id="people-count"></span></div>
+      <div class="table-responsive">
+        <table class="table lm-table align-middle">
+          <thead><tr><th>Person</th><th>Role</th><th class="text-center">Requests</th><th>Active</th><th class="text-end"></th></tr></thead>
+          <tbody id="employees-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card">
+      <div class="card-head"><span id="history-title"><svg class="icon text-primary"><use href="#i-history"/></svg> Request history</span></div>
+      <div class="table-responsive">
+        <table class="table lm-table align-middle">
+          <thead><tr><th>Type</th><th>Dates</th><th>Days</th><th>Status</th><th>Admin comment</th></tr></thead>
+          <tbody id="history-body"><tr><td colspan="5"><div class="empty"><div class="empty-ico"><svg class="icon"><use href="#i-history"/></svg></div><h3>Pick a team member</h3>Select “History” to see their requests.</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="employee-modal" tabindex="-1" aria-labelledby="employee-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <form id="employee-form" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="employee-title">Add a team member</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body p-4">
+        <div class="mb-3"><label class="form-label" for="emp_full_name">Full name</label>
+          <input class="form-control" id="emp_full_name" name="full_name" maxlength="120" required><div class="invalid-feedback"></div></div>
+        <div class="mb-3"><label class="form-label" for="emp_email">Email</label>
+          <input type="email" class="form-control" id="emp_email" name="email" autocomplete="off" required><div class="invalid-feedback"></div></div>
+        <div class="row g-3">
+          <div class="col-md-7"><label class="form-label" for="emp_password">Temporary password</label>
+            <input type="password" class="form-control" id="emp_password" name="password" autocomplete="new-password" required>
+            <div class="invalid-feedback"></div><div class="form-text">At least 8 characters, with a letter and a number.</div></div>
+          <div class="col-md-5"><label class="form-label" for="emp_role">Role</label>
+            <select class="form-select" id="emp_role" name="role"><option>Employee</option><option>Admin</option></select><div class="invalid-feedback"></div></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-grad" data-label="Create account">Create account</button>
+      </div>
+    </form>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

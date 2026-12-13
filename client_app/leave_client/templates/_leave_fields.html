@@ -1,0 +1,25 @@
+{# Shared leave form fields. `prefix` keeps ids unique between the create form and edit modal. #}
+<div class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label" for="{{ prefix }}leave_type">Leave type</label>
+    <select class="form-select" id="{{ prefix }}leave_type" name="leave_type" required>
+      <option value="">Select a type…</option>
+      {% for t in ['Casual','Sick','Annual','Unpaid','Other'] %}<option>{{ t }}</option>{% endfor %}
+    </select><div class="invalid-feedback"></div>
+  </div>
+  <div class="col-6 col-md-4">
+    <label class="form-label" for="{{ prefix }}start_date">Start date</label>
+    <input type="date" class="form-control" id="{{ prefix }}start_date" name="start_date" required>
+    <div class="invalid-feedback"></div>
+  </div>
+  <div class="col-6 col-md-4">
+    <label class="form-label" for="{{ prefix }}end_date">End date</label>
+    <input type="date" class="form-control" id="{{ prefix }}end_date" name="end_date" required>
+    <div class="invalid-feedback"></div>
+  </div>
+  <div class="col-12">
+    <div class="d-flex justify-content-between"><label class="form-label" for="{{ prefix }}reason">Reason</label><span class="days-pill d-none" data-days-for="{{ prefix }}"></span></div>
+    <textarea class="form-control" id="{{ prefix }}reason" name="reason" rows="3" maxlength="500" placeholder="Briefly describe why you need time off" required></textarea>
+    <div class="invalid-feedback"></div>
+  </div>
+</div>

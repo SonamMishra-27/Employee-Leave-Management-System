@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block page_id %}login{% endblock %}
+{% block shell %}
+<div class="auth">
+  <section class="auth-hero">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <a class="brand text-white" href="#"><span class="brand-mark" style="background:rgba(255,255,255,.2)"><svg class="icon"><use href="#i-calendar"/></svg></span>LeaveFlow</a>
+    <h1>Time off,<br>handled beautifully.</h1>
+    <p class="lead opacity-75 mb-4">Request leave, track approvals and keep your whole team in sync, all in one place.</p>
+    <div class="feature"><div class="f-ico"><svg class="icon"><use href="#i-zap"/></svg></div><div><b>Instant updates</b><span>Requests and decisions appear without reloading the page.</span></div></div>
+    <div class="feature"><div class="f-ico"><svg class="icon"><use href="#i-shield"/></svg></div><div><b>Secure by design</b><span>Server-side sessions, hashed passwords and role-based access.</span></div></div>
+    <div class="feature"><div class="f-ico"><svg class="icon"><use href="#i-users"/></svg></div><div><b>Built for teams</b><span>Employees submit, administrators review and decide.</span></div></div>
+  </section>
+
+  <section class="auth-form-side">
+    <div class="card auth-card">
+      <h2 class="h3 fw-bold mb-1">Welcome back 👋</h2>
+      <p class="text-muted mb-4">Sign in to continue</p>
+      {% if notice %}<div class="alert alert-warning py-2">{{ notice }}</div>{% endif %}
+      {% if error %}<div class="alert alert-danger py-2">{{ error }}</div>{% endif %}
+      <form id="login-form" method="post" action="{{ url_for('pages.login') }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <div class="input-icon"><svg class="icon"><use href="#i-mail"/></svg>
+            <input type="email" class="form-control" id="email" name="email" placeholder="you@company.com" autocomplete="username" required autofocus></div>
+          <div class="invalid-feedback"></div>
+        </div>
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-icon"><svg class="icon"><use href="#i-lock"/></svg>
+            <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button></div>
+          <div class="invalid-feedback"></div>
+        </div>
+        <button type="submit" class="btn btn-grad w-100 py-2" data-label="Sign in">Sign in</button>
+      </form>
+      <p class="text-muted small text-center mt-4 mb-0">Need an account? Ask your administrator to create one for you.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/login.js') }}"></script>{% endblock %}

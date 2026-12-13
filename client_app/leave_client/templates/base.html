@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#6366f1">
+  <title>{% block title %}Leave Management{% endblock %} · LeaveFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body data-page="{% block page_id %}{% endblock %}"{% if current_user %} data-user-name="{{ current_user.full_name }}" data-user-role="{{ current_user.role }}" data-user-id="{{ current_user.id }}"{% endif %}>
+  <div id="loading-bar" class="loading-bar d-none" role="progressbar" aria-label="Loading"></div>
+
+  {# inline SVG icon set (same-origin, CSP friendly) #}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+  </defs></svg>
+
+  {% block shell %}
+  <nav class="lm-nav">
+    <div class="container inner">
+      <a class="brand" href="{{ url_for('pages.index') }}">
+        <span class="brand-mark"><svg class="icon"><use href="#i-calendar"/></svg></span>LeaveFlow
+      </a>
+      {% if current_user %}
+      <div class="nav-links">
+        {% if current_user.role == 'Admin' %}
+          <a class="{% block nav_admin_dash %}{% endblock %}" href="{{ url_for('pages.admin_dashboard') }}"><svg class="icon"><use href="#i-layers"/></svg>All Requests <span class="nav-badge" id="nav-pending"></span></a>
+          <a class="{% block nav_admin_emp %}{% endblock %}" href="{{ url_for('pages.admin_employees') }}"><svg class="icon"><use href="#i-users"/></svg>Employees</a>
+        {% else %}
+          <a class="{% block nav_emp_dash %}{% endblock %}" href="{{ url_for('pages.employee_dashboard') }}"><svg class="icon"><use href="#i-layers"/></svg>Dashboard</a>
+          <a class="{% block nav_emp_leaves %}{% endblock %}" href="{{ url_for('pages.employee_leaves') }}"><svg class="icon"><use href="#i-calendar"/></svg>My Leaves</a>
+        {% endif %}
+      </div>
+      <div class="user-chip">
+        <div class="who d-none d-md-block"><b>{{ current_user.full_name }}</b><br><small>{{ current_user.role }}</small></div>
+        <span class="avatar av-0" data-avatar="{{ current_user.full_name }}"></span>
+        <button id="logout-btn" type="button" class="btn btn-soft btn-logout" data-label="Logout"><svg class="icon"><use href="#i-logout"/></svg> Logout</button>
+      </div>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="text-center text-muted small py-3">LeaveFlow · Employee Leave Management · development build (HTTP is for local use only)</footer>
+  {% endblock %}
+
+  <div id="toast-area" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='vendor/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

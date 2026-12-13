@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}My Leaves{% endblock %}
+{% block page_id %}employee-leaves{% endblock %}
+{% block nav_emp_leaves %}active{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-xl-5">
+    <div class="card">
+      <div class="card-head"><span><svg class="icon text-primary"><use href="#i-plus"/></svg> New leave request</span></div>
+      <div class="card-body p-4">
+        <form id="leave-form" novalidate>
+          {% with prefix = 'new_' %}{% include "_leave_fields.html" %}{% endwith %}
+          <div class="mt-4"><button type="submit" class="btn btn-grad px-4" data-label="Submit request">Submit request</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-7">
+    <div class="card">
+      <div class="card-head">
+        <span>My requests <span class="cache-badge ms-1" id="cache-badge" title="Cache status reported by the API"></span></span>
+        <div class="seg" id="filter-status" role="group" aria-label="Filter by status">
+          <button type="button" class="on" data-status="">All</button><button type="button" data-status="Pending">Pending</button>
+          <button type="button" data-status="Approved">Approved</button><button type="button" data-status="Rejected">Rejected</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table lm-table align-middle">
+          <thead><tr><th>Type</th><th>Dates</th><th>Reason</th><th>Status</th><th>Admin comment</th><th class="text-end">Actions</th></tr></thead>
+          <tbody id="leaves-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="edit-modal" tabindex="-1" aria-labelledby="edit-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+    <form id="edit-form" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="edit-title">Edit pending request</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body p-4">
+        <input type="hidden" name="id">
+        {% with prefix = 'edit_' %}{% include "_leave_fields.html" %}{% endwith %}
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-grad" data-label="Save changes">Save changes</button>
+      </div>
+    </form>
+  </div></div>
+</div>
+
+<div class="modal fade" id="cancel-modal" tabindex="-1" aria-labelledby="cancel-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-body p-4 text-center">
+      <div class="empty-ico mx-auto mb-3" style="width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:#fee2e2;color:#b91c1c;font-size:1.7rem"><svg class="icon"><use href="#i-trash"/></svg></div>
+      <h2 class="h5 fw-bold" id="cancel-title">Cancel this request?</h2>
+      <p class="text-muted mb-4" id="cancel-text">This cannot be undone.</p>
+      <div class="d-flex gap-2 justify-content-center">
+        <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Keep it</button>
+        <button type="button" class="btn btn-danger" id="cancel-confirm" data-label="Yes, cancel">Yes, cancel</button>
+      </div>
+    </div>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/employee.js') }}"></script>{% endblock %}

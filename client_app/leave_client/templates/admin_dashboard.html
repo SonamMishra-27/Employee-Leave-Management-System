@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}All Requests{% endblock %}
+{% block page_id %}admin-dashboard{% endblock %}
+{% block nav_admin_dash %}active{% endblock %}
+{% block content %}
+<section class="hero d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div><h1>Organisation leave requests</h1><p id="attention-line">Review, approve or reject requests from your team.</p></div>
+  <a class="btn btn-light btn-lg" href="{{ url_for('pages.admin_employees') }}"><svg class="icon"><use href="#i-user-plus"/></svg> Manage employees</a>
+</section>
+{% include "_stat_cards.html" %}
+
+<div class="card">
+  <div class="card-head">
+    <span>Requests <span class="cache-badge ms-1" id="cache-badge" title="Cache status reported by the API"></span></span>
+    <div class="seg" id="quick-status" role="group" aria-label="Quick status filter">
+      <button type="button" class="on" data-status="">All</button><button type="button" data-status="Pending">Pending</button>
+      <button type="button" data-status="Approved">Approved</button><button type="button" data-status="Rejected">Rejected</button>
+    </div>
+  </div>
+  <form id="filter-form" class="row g-2 align-items-end p-3 border-bottom" style="background:#fafbff">
+    <input type="hidden" name="status" id="f-status">
+    <div class="col-12 col-md-3"><label class="form-label small mb-1" for="f-q">Search</label>
+      <div class="input-icon"><svg class="icon"><use href="#i-search"/></svg><input id="f-q" name="q" class="form-control form-control-sm" placeholder="Name or email"></div></div>
+    <div class="col-12 col-md-3"><label class="form-label small mb-1" for="f-employee">Employee</label>
+      <select id="f-employee" name="employee_id" class="form-select form-select-sm"><option value="">All employees</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label small mb-1" for="f-from">From</label><input id="f-from" type="date" name="from_date" class="form-control form-control-sm"></div>
+    <div class="col-6 col-md-2"><label class="form-label small mb-1" for="f-to">To</label><input id="f-to" type="date" name="to_date" class="form-control form-control-sm"></div>
+    <div class="col-12 col-md-2 d-flex gap-2">
+      <button type="submit" class="btn btn-grad btn-sm flex-fill" data-label="Apply">Apply</button>
+      <button type="button" id="filter-reset" class="btn btn-soft btn-sm">Reset</button></div>
+  </form>
+  <div class="table-responsive">
+    <table class="table lm-table align-middle">
+      <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Days</th><th>Reason</th><th>Status</th><th>Admin comment</th><th class="text-end">Action</th></tr></thead>
+      <tbody id="leaves-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="decision-modal" tabindex="-1" aria-labelledby="decision-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="decision-title">Review request</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body p-4">
+      <div id="decision-summary" class="next-card mb-3"></div>
+      <label class="form-label" for="decision-comment">Comment <span class="text-muted fw-normal">(optional)</span></label>
+      <textarea id="decision-comment" class="form-control" rows="3" maxlength="500" placeholder="Add a note for the employee"></textarea>
+      <div class="invalid-feedback" id="decision-error"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancel</button>
+      <button type="button" class="btn btn-danger" data-decision="Rejected" data-label="Reject">Reject</button>
+      <button type="button" class="btn btn-success" data-decision="Approved" data-label="Approve">Approve</button>
+    </div>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

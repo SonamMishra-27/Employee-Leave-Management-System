@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}
+<div class="empty py-5">
+  <div class="empty-ico"><svg class="icon"><use href="#i-shield"/></svg></div>
+  <h1 class="display-4 fw-bold">{{ code }}</h1>
+  <p class="lead">{{ message }}</p>
+  <a class="btn btn-grad" href="{{ url_for('pages.index') }}">Back to start</a>
+</div>
+{% endblock %}

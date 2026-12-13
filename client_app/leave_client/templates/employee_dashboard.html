@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block page_id %}employee-dashboard{% endblock %}
+{% block nav_emp_dash %}active{% endblock %}
+{% block content %}
+<section class="hero d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div><h1 id="greeting">Hello, {{ current_user.full_name.split(' ')[0] }}</h1><p id="today-line">Here is a quick look at your leave.</p></div>
+  <a class="btn btn-light btn-lg" href="{{ url_for('pages.employee_leaves') }}"><svg class="icon"><use href="#i-plus"/></svg> New leave request</a>
+</section>
+{% include "_stat_cards.html" %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card p-3 h-100">
+      <div class="fw-bold mb-3"><svg class="icon text-primary"><use href="#i-zap"/></svg> Coming up</div>
+      <div id="next-leave" class="next-card"><div class="sk mb-2" style="width:60%"></div><div class="sk" style="width:40%"></div></div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-head"><span>Recent requests</span><span class="cache-badge" id="cache-badge" title="Cache status reported by the API"></span></div>
+      <div class="table-responsive">
+        <table class="table lm-table align-middle">
+          <thead><tr><th>Type</th><th>Dates</th><th>Days</th><th>Status</th><th>Admin comment</th></tr></thead>
+          <tbody id="recent-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/employee.js') }}"></script>{% endblock %}
