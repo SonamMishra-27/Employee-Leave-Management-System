@@ -1,0 +1,37 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets / local config
+.env
+*.env
+!.env.example
+
+# Databases (may contain personal data)
+*.db
+*.sqlite
+*.sqlite3
+api_app/instance/*
+!api_app/instance/.gitkeep
+
+# Logs
+*.log
+*.log.*
+api_app/logs/*
+client_app/logs/*
+!api_app/logs/.gitkeep
+!client_app/logs/.gitkeep
+
+# Server-side sessions (contain access tokens!)
+client_app/flask_session/*
+!client_app/flask_session/.gitkeep
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+*.egg-info/

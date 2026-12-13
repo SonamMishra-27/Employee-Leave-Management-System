@@ -1,0 +1,4 @@
+# One combined file: installs both apps + test tools into a single virtual environment.
+-r api_app/requirements.txt
+-r client_app/requirements.txt
+-r requirements-dev.txt

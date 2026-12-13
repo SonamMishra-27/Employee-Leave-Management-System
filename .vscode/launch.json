@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API (port 5001)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/api_app/run.py",
+      "cwd": "${workspaceFolder}/api_app", "console": "integratedTerminal"
+    },
+    {
+      "name": "Client (port 5000)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/client_app/run.py",
+      "cwd": "${workspaceFolder}/client_app", "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    { "name": "API + Client", "configurations": ["API (port 5001)", "Client (port 5000)"] }
+  ]
+}
