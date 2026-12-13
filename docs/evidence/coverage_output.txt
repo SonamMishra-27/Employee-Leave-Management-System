@@ -1,0 +1,28 @@
+........................................................................ [ 58%]
+...................................................                      [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                          Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------
+api_app/leave_api/__init__.py                    82      6    93%   45, 56, 76, 93-95
+api_app/leave_api/cli.py                         53     36    32%   13-14, 21-22, 31-41, 48-83
+api_app/leave_api/config.py                      60      6    90%   22-23, 35-37, 99
+api_app/leave_api/models.py                      67      2    97%   81, 132
+api_app/leave_api/routes/employees.py            62      4    94%   39, 60-62
+api_app/leave_api/services/leave_service.py      94      5    95%   32-33, 77-79
+api_app/leave_api/utils/auth.py                  30      2    93%   25-26
+api_app/leave_api/utils/logging_config.py        52      9    83%   30-31, 49, 69-79
+api_app/leave_api/utils/validators.py           177     19    89%   65, 74-75, 82, 84, 98, 102, 104, 126, 144, 153, 157, 179, 185, 187, 205, 212, 218, 226
+client_app/leave_client/__init__.py              57      8    86%   65-72, 80
+client_app/leave_client/ajax.py                  73      3    96%   47, 53, 95
+client_app/leave_client/api_gateway.py           34     12    65%   24-34, 48-50
+client_app/leave_client/auth.py                  65      6    91%   43-48
+client_app/leave_client/config.py                59      6    90%   20-21, 28-30, 87
+client_app/leave_client/logging_config.py        52     13    75%   30-31, 47-51, 69-79
+client_app/leave_client/views.py                 77      6    92%   26-27, 35, 66, 83, 112
+---------------------------------------------------------------------------
+TOTAL                                          1262    143    89%
+
+9 files skipped due to complete coverage.
+123 passed in 6.76s

@@ -1,0 +1,39 @@
+== Login page (real DOM, real scripts)
+  [PASS] jQuery + LM helpers loaded 
+  [PASS] empty submit shows inline validation (no request) 
+  [PASS] password show/hide toggle works 
+== Admin starts with an EMPTY database (your situation)
+  [PASS] admin login via AJAX /admin/dashboard
+  [PASS] empty state is shown (not a blank table) 
+  [PASS] stat cards render 0 
+== Admin creates employees from the UI (new feature)
+  [PASS] empty team state shown 
+  [PASS] two employees listed with avatars (3 rows incl. admin)
+  [PASS] invalid new-employee form shows field errors from API 
+== Employee: dashboard, create a request through the form
+  [PASS] employee login /employee/dashboard
+  [PASS] greeting rendered by JS 
+  [PASS] empty-state for no requests 
+  [PASS] live '4 days' pill appears 
+  [PASS] end-before-start blocked inline 
+  [PASS] new request appears in the table WITHOUT page reload 
+  [PASS] success toast shown 
+  [PASS] Pending pill + edit/cancel buttons 
+  [PASS] edit saved and list refreshed 
+  [PASS] cache badge visible (cache: MISS)
+== Admin: sees it, filters, approves
+  [PASS] admin sees the employee's request 
+  [PASS] stats: Total=1, Pending=1 
+  [PASS] nav shows pending badge 
+  [PASS] review modal summary filled 
+  [PASS] status turns Approved with comment, no reload 
+  [PASS] final request has no Review button 
+  [PASS] stats refreshed (Approved=1, Pending=0) 
+  [PASS] distribution bar drawn 
+  [PASS] quick filter Rejected -> empty state 
+== Employee sees the decision
+  [PASS] employee sees Approved + admin comment, no edit buttons 
+== XSS safety
+  [PASS] HTML in reason is shown as text, not executed 
+
+RESULT: all UI checks passed

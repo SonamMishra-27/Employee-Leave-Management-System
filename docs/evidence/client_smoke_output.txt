@@ -1,0 +1,27 @@
+== Unauthenticated
+  [PASS] protected page redirects to /login 
+  [PASS] AJAX route returns 401 JSON 
+  [PASS] POST without CSRF token rejected (400) 
+== Employee (alice)
+  [PASS] login OK /employee/dashboard
+  [PASS] API token absent from login response 
+  [PASS] session cookie is an opaque id (not a JWT) (len=43)
+  [PASS] page HTML contains no JWT 
+  [PASS] admin page forbidden for employee (403) 
+  [PASS] AJAX create -> 201 
+  [PASS] AJAX list shows new request (cache: MISS)
+  [PASS] employee decision attempt -> 403 
+  [PASS] CSRF header missing on AJAX POST -> 400 
+== Admin
+  [PASS] admin login OK /admin/dashboard
+  [PASS] admin dashboard page 200 
+  [PASS] admin sees all requests (7 total, cache: MISS)
+  [PASS] admin decision -> 200 
+  [PASS] second decision blocked (409) 
+  [PASS] list refreshed after decision (cache: MISS)
+== Logout
+  [PASS] logout -> 200 
+  [PASS] protected page locked after logout 
+  [PASS] AJAX locked after logout 
+
+RESULT: all checks passed

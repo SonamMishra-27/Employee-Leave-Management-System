@@ -1,0 +1,31 @@
+
+=== 1. Authentication
+  POST   /api/auth/login                    -> 401 (generic message: Invalid email or password)
+  GET    /api/auth/me                       -> 200 
+  GET    /api/leaves                        -> 401 (401 expected)
+
+=== 2. Employee scope & ownership
+  GET    /api/leaves                        -> 200  [X-Cache: MISS] -> 2 own requests
+  GET    /api/leaves/4                      -> 404 (denied: 404)
+  PATCH  /api/leaves/4                      -> 404 (denied: 404)
+  PATCH  /api/leaves/4/decision             -> 403 (denied: 403)
+
+=== 3. Validation
+  POST   /api/leaves                        -> 400 (400)
+  POST   /api/leaves                        -> 400 (400)
+  POST   /api/leaves                        -> 400 (400)
+
+=== 4. Cache hit, then invalidation after a mutation (admin list)
+  GET    /api/leaves                        -> 200  [X-Cache: MISS] <- first read: MISS
+  GET    /api/leaves                        -> 200  [X-Cache: HIT] <- served from cache: HIT
+  POST   /api/leaves                        -> 201 (new id 6)
+  GET    /api/leaves                        -> 200  [X-Cache: MISS] <- MISS: fresh data, 6 requests incl. the new one
+  GET    /api/leaves                        -> 200  [X-Cache: MISS] <- separate cache key per employee
+
+=== 5. Admin decision, then re-decision blocked
+  PATCH  /api/leaves/6/decision             -> 200 (200)
+  PATCH  /api/leaves/6/decision             -> 409 (409: final)
+  GET    /api/leaves                        -> 200  [X-Cache: MISS] <- MISS after decision; status now Approved
+  PATCH  /api/leaves/6                      -> 409 (409)
+
+Demo complete.
